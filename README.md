@@ -7,7 +7,9 @@
 
 ### 启动项目
 1、npn install
+
 2、npm run dev:weapp
+
 3、在微信开发者工具中启动项目
 
 ### 项目所包含的功能
