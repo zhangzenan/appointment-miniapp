@@ -53,7 +53,7 @@ export default function Create() {
       <View style={{ marginBottom: '15px' }}>
         <View style={{ marginBottom: '5px', fontWeight: 'bold' }}>时间段</View>
         <Input
-          placeholder="请输入时间段"
+          placeholder="请输入时间段(1-23)"
           onInput={(e) => setTimeSlot(e.detail.value)}
         />
       </View>
