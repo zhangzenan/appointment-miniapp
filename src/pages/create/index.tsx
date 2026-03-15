@@ -10,7 +10,42 @@ export default function Create() {
   const [timeSlot, setTimeSlot] = useState('')
 
   const create = async () => {
+    if (!serviceName) {
+      Taro.showToast({
+        title: '请输入服务名称',
+        icon: 'none',
+        duration: 2000
+      })
+      return
+    }
 
+    if (!date) {
+      Taro.showToast({
+        title: '请输入日期',
+        icon: 'none',
+        duration: 2000
+      })
+      return
+    }
+
+    const dateRegex = /^\d{4}-\d{2}-\d{2}$/
+    if (!dateRegex.test(date)) {
+      Taro.showToast({
+        title: '日期格式不正确，请输入 YYYY-MM-DD 格式',
+        icon: 'none',
+        duration: 2000
+      })
+      return
+    }
+
+    if (!timeSlot) {
+      Taro.showToast({
+        title: '请输入时间段',
+        icon: 'none',
+        duration: 2000
+      })
+      return
+    }
     const res = await createAppointmentApi({
       serviceName,
       date,
@@ -18,7 +53,7 @@ export default function Create() {
     })
     if (res.code !== 200) {
       Taro.showToast({
-        title: res?.message || '预约失败',
+        title: (res && res.message) || '预约失败',
         icon: 'none',
         duration: 2000
       })

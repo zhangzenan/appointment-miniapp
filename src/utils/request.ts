@@ -9,7 +9,7 @@ const NEED_AUTH_PATHS = ['/api/appointment', '/api/user']
 const isLoginPage = () => {
   const pages = Taro.getCurrentPages()
   const currentPage = pages[pages.length - 1]
-  return currentPage?.route?.includes('login')
+  return currentPage && currentPage.route && currentPage.route.includes('login')
 }
 
 // 跳转到登录页

@@ -13,7 +13,7 @@ export default function Login() {
     const res = await loginApi(phone)
     if (res.code !== 200) {
       Taro.showToast({
-        title: res?.message || '登录失败',
+        title: (res && res.message) || '登录失败',
         icon: 'none',
         duration: 2000
       })
