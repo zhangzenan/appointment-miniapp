@@ -24,7 +24,7 @@ export default function Login() {
 
     setToken(token)
 
-    Taro.navigateTo({
+    Taro.reLaunch({
       url: '/pages/appointments/index'
     })
 
